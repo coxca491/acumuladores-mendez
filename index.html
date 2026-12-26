@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acumuladores Méndez</title>
+<meta name="claude:search" content="Sitio de una tienda de baterías para auto, camión y moto. El visitante busca la batería por marca, modelo y año o por medida, ve fotos, garantías y servicios, y cotiza por WhatsApp. Azul, verde y blanco, con logo circular de rayo.">
+<meta name="description" content="Baterías para auto, camión y moto en Naucalpan. Busca la tuya por marca, modelo y año, y cotiza por WhatsApp.">
+<meta name="theme-color" content="#0a2f86">
+<link rel="icon" href="img/logo-chico.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#buscador">Ir al buscador</a>
+
+<header>
+  <a class="marca" href="#inicio"><img src="img/logo-chico.png" width="48" height="48" alt=""><span>Acumuladores Méndez</span></a>
+  <nav aria-label="Secciones">
+    <a href="#catalogo">Baterías</a><a href="#servicios">Servicios</a><a href="#garantias">Garantías</a><a href="#contacto">Ubicación</a>
+  </nav>
+  <a class="btn verde" data-wa="Hola, quiero cotizar una batería.">WhatsApp</a>
+</header>
+
+<main id="inicio">
+<section class="portada">
+  <div class="dentro">
+    <div class="titular">
+      <img src="img/logo.png" width="320" height="320" alt="Logo de Acumuladores Méndez: energía confiable en cada arranque">
+      <h1>Encuentra la batería de tu auto o moto</h1>
+      <p>Baterías nuevas para auto, camión y moto en Naucalpan. Son a cambio de tu batería usada.</p>
+    </div>
+
+    <div class="buscador" id="buscador">
+      <div class="pestanas" role="tablist" aria-label="Forma de buscar">
+        <button role="tab" id="t-auto" aria-controls="p-auto" aria-selected="true">Auto</button>
+        <button role="tab" id="t-moto" aria-controls="p-moto" aria-selected="false" tabindex="-1">Moto</button>
+        <button role="tab" id="t-tipo" aria-controls="p-tipo" aria-selected="false" tabindex="-1">Por medida</button>
+      </div>
+      <form id="p-auto" role="tabpanel" aria-labelledby="t-auto">
+        <label for="a-marca">Marca</label><select id="a-marca"><option value="">Elige la marca</option></select>
+        <label for="a-modelo">Modelo</label><select id="a-modelo" disabled><option value="">Elige el modelo</option></select>
+        <div class="dos">
+          <div><label for="a-anio">Año</label><select id="a-anio" disabled><option value="">Año</option></select></div>
+          <div><label for="a-motor">Motor (opcional)</label><select id="a-motor" disabled><option value="">Todos</option></select></div>
+        </div>
+        <button class="btn verde ancho">Buscar batería</button>
+      </form>
+      <form id="p-moto" role="tabpanel" aria-labelledby="t-moto" hidden>
+        <label for="m-marca">Marca</label><select id="m-marca"><option value="">Elige la marca</option></select>
+        <label for="m-modelo">Modelo</label><select id="m-modelo" disabled><option value="">Elige el modelo</option></select>
+        <label for="m-anio">Año</label><select id="m-anio" disabled><option value="">Año</option></select>
+        <button class="btn verde ancho">Buscar batería</button>
+      </form>
+      <form id="p-tipo" role="tabpanel" aria-labelledby="t-tipo" hidden>
+        <label for="q-tipo">Medida que viene en la etiqueta</label>
+        <input id="q-tipo" type="search" list="medidas" autocomplete="off" placeholder="Ejemplo: 24R, 48/91 o TX7L-BS">
+        <datalist id="medidas"></datalist>
+        <p class="ayuda">Sirve para auto, camión y moto.</p>
+        <button class="btn verde ancho">Buscar batería</button>
+      </form>
+      <p class="error" id="error" role="alert" hidden></p>
+      <a class="foto" data-wa="Hola, no sé qué batería lleva mi vehículo. Les mando foto de la batería que trae. Marca, modelo y año: ">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 4 7.4 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.4L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" fill="currentColor"/></svg>
+        <span><strong id="foto-texto">¿No sabes cuál lleva tu auto?</strong> Mándanos foto</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="resultados" class="resultados" aria-live="polite" tabindex="-1" hidden></section>
+
+<section id="catalogo">
+  <h2>Baterías</h2>
+  <p class="intro">Todo está sujeto a disponibilidad.</p>
+  <p class="nota">Los acumuladores son a cambio: entregas tu batería usada del mismo tamaño. Si no dejas el casco, se cobra un importe adicional, que confirmamos por WhatsApp.</p>
+  <div class="filtros">
+    <div class="chips" id="f-linea" role="group" aria-label="Tipo de vehículo"></div>
+    <label for="f-marca" class="oculto">Marca de batería</label><select id="f-marca"></select>
+  </div>
+  <p class="nota" id="nota-moto" hidden>En baterías de moto que se activan (BS y convencionales) no hay cambios por modelo incorrecto una vez activadas. Mándanos foto de la tuya para verificar la compatibilidad. Las LTH FA sí se pueden cambiar, sin usar y con ticket.</p>
+  <div class="rejilla" id="lista"></div>
+  <button class="btn contorno" id="mas" hidden>Ver más baterías</button>
+</section>
+
+<section id="servicios" class="azul">
+  <h2>Servicios en el local</h2>
+  <p class="intro">Trae tu vehículo o tu batería. No hacemos servicio a domicilio.</p>
+  <div class="precios">
+    <div><b>Sin costo</b><span>Diagnóstico de batería</span></div>
+    <div><b>$50</b><span>Carga de batería de moto</span></div>
+    <div><b>$150</b><span>Carga de batería de auto</span></div>
+    <div><b>$150</b><span>Reparación de poste dañado, por poste</span></div>
+    <div><b>$350</b><span>Puente para acumuladores de camión, de 2 o 3 terminales</span></div>
+  </div>
+</section>
+
+<section id="cascos">
+  <h2>Compramos tu batería usada</h2>
+  <p class="intro">Pagamos por casco, según su tamaño.</p>
+  <table class="tabla"><thead><tr><th>Tamaño</th><th>Te pagamos</th></tr></thead><tbody>
+    <tr><td>Chico</td><td>$130</td></tr><tr><td>Intermedio</td><td>$150</td></tr><tr><td>Mediano</td><td>$180</td></tr><tr><td>Grande</td><td>$200</td></tr><tr><td>Tornillo (31T y 31P)</td><td>$300</td></tr><tr><td>Camión chico (4D)</td><td>$500</td></tr><tr><td>Camión grande (8D)</td><td>$600</td></tr>
+  </tbody></table>
+  <p class="intro">También manejamos acumuladores usados de auto y de camión (tornillo, 4D y 8D), solo bajo cotización. <a data-wa="Hola, quiero cotizar un acumulador usado.">Cotizar por WhatsApp</a></p>
+</section>
+
+<section id="accesorios">
+  <h2>Terminales, fusibles y postes</h2>
+  <p class="intro">Fusibles en rojo, naranja y verde. <a data-wa="Hola, quiero cotizar un accesorio.">Cotizar por WhatsApp</a></p>
+  <div class="acc" id="acc"></div>
+</section>
+
+<section id="garantias" class="claro">
+  <h2>Garantías</h2>
+  <p class="intro">Los meses sin costo se atienden aquí con tu ticket. El resto se atiende en centro de servicio con tu póliza.</p>
+  <div class="scroll"><table class="tabla"><thead><tr><th>Batería</th><th>Total</th><th>Sin costo con nosotros</th></tr></thead><tbody>
+    <tr><td>Full Power y LTH AGM</td><td>4 años</td><td>12 meses</td></tr>
+    <tr><td>LTH</td><td>3 años</td><td>12 meses</td></tr>
+    <tr><td>América y CALE</td><td>2 años</td><td>12 meses</td></tr>
+    <tr><td>Cronos, Nationwide y Motorcraft</td><td>12 meses</td><td>12 meses</td></tr>
+    <tr><td>LTH Heavy Duty 31T</td><td>30 meses</td><td>12 meses</td></tr>
+    <tr><td>Servicio pesado (31T, 31P, 4D y 8D)</td><td>20 meses</td><td>9 meses</td></tr>
+    <tr><td>Moto</td><td>6 meses</td><td>6 meses</td></tr>
+    <tr><td>Podadora</td><td>4 meses</td><td>4 meses</td></tr>
+    <tr><td>Servicio público, todas las marcas</td><td>6 meses</td><td>6 meses</td></tr>
+  </tbody></table></div>
+  <p class="nota">La garantía vigente es la indicada en este texto. Algunas etiquetas de las fotos pueden mostrar otros meses.</p>
+</section>
+
+<section id="contacto">
+  <h2>Visítanos</h2>
+  <div class="contacto">
+    <div><h3>Dirección</h3><p>Calle Huizache No. 87, Col. Santiago Occipaco, Naucalpan</p><a class="btn contorno" href="https://maps.app.goo.gl/uqDD52nGNmJEqkfh8" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div><h3>Horario</h3><dl><dt>Lunes a viernes</dt><dd>8:00 a 18:00</dd><dt>Sábado</dt><dd>8:30 a 16:00</dd><dt>Domingo y festivos</dt><dd>9:00 a 15:00</dd></dl></div>
+    <div><h3>Teléfonos</h3><p>WhatsApp: <a data-wa="Hola, quiero cotizar una batería.">55 5181 5372</a><br>Local: <a href="tel:+525553447163">55 5344 7163</a></p><h3>Formas de pago</h3><p>Efectivo, transferencia y tarjeta. Sin meses sin intereses.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Acumuladores Méndez es un distribuidor independiente. LTH, América, Cronos, Full Power, CALE, Motorcraft, Nationwide y las marcas de vehículos pertenecen a sus propietarios y se mencionan solo para identificar los productos.</p>
+  <p>La compatibilidad es una guía basada en los catálogos LTH de autos 2025 y motos 2024. Confírmala con la batería que trae tu vehículo.</p>
+  <p class="mac">Página creada por Asociación MAC · <a href="tel:+525635391732">5635391732</a></p>
+</footer>
+
+<script src="js/datos/productos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
