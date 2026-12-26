@@ -137,4 +137,21 @@ verCatalogo();
 
 $('acc').innerHTML = accesorios.map(a => `<figure>${a.foto ? `<img src="${esc(a.foto)}" loading="lazy" alt="">` : '<span class="prox">Próximamente</span>'}<figcaption>${esc(a.nombre)}<small>Sujeto a disponibilidad</small><a data-wa="${esc(`Hola, quiero cotizar: ${a.nombre}.`)}">Cotizar por WhatsApp</a></figcaption></figure>`).join('');
 enlazar(document);
+
+/* ---------- Menú móvil ---------- */
+const menu = $('menu'), menuBtn = $('menu-btn');
+const verMenu = abierto => { menu.classList.toggle('abierto', abierto); menuBtn.setAttribute('aria-expanded', abierto); };
+menuBtn.onclick = () => verMenu(!menu.classList.contains('abierto'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) verMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('header')) verMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { verMenu(false); menuBtn.focus(); } });
+
+/* ---------- Botón para subir o bajar ---------- */
+const ir = $('ir');
+new IntersectionObserver(([e]) => {
+  const subir = !e.isIntersecting && e.boundingClientRect.top < 0;
+  ir.classList.toggle('subir', subir);
+  ir.href = subir ? '#buscador' : '#contacto';
+  ir.setAttribute('aria-label', subir ? 'Volver al buscador' : 'Bajar a contacto');
+}, {rootMargin: '-70px 0px 0px'}).observe($('buscador'));
 }
