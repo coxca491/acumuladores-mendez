@@ -81,3 +81,15 @@ nav.abierto a{padding:14px 4px;border-radius:0;font-size:18px}nav.abierto a+a{bo
 @media(max-width:440px){header{gap:6px}.marca{gap:7px;font-size:19px}.marca img{width:36px;height:36px}header .btn{padding-inline:10px;font-size:15px}}
 @media(max-width:340px){.marca{font-size:16px}header .btn{padding-inline:7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Botón flotante: atención personalizada por WhatsApp */
+.whatsapp-float{position:fixed;z-index:1000;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;text-decoration:none;box-shadow:0 4px 12px rgb(0 0 0/.28);transition:transform .15s}
+.whatsapp-float:hover{transform:scale(1.06)}
+.whatsapp-tooltip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:7px 12px;border-radius:8px;background:#fff;color:#0d1a33;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px rgb(0 0 0/.22);opacity:0;visibility:hidden;transition:opacity .15s}
+.whatsapp-float:hover .whatsapp-tooltip,.whatsapp-float:focus-visible .whatsapp-tooltip{opacity:1;visibility:visible}
+@media(hover:none),(max-width:860px){
+.whatsapp-float{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:54px;height:54px}
+.whatsapp-tooltip{right:calc(100% + 6px);padding:4px 9px;font-size:13px;opacity:.94;visibility:visible}
+}
+@media(max-width:860px){.ir{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:140px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float,.whatsapp-tooltip{transition:none}}
